@@ -1,0 +1,183 @@
+/* --- Variables (Matching Home Page) --- */
+:host {
+  --primary-color: #4f46e5;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --bg-light: #f3f4f6; /* Slightly darker background for contrast */
+  --white: #ffffff;
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+/* --- Layout --- */
+.detail-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navigation {
+  margin-bottom: 1.5rem;
+}
+
+.back-link {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: var(--primary-color);
+}
+
+/* --- Card Styles --- */
+.suggestion-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* --- Header --- */
+.card-header {
+  padding: 2rem 2.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.id-badge {
+  background: #e0e7ff;
+  color: var(--primary-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Status Badge Styles */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: #d1fae5; /* Default Green */
+  color: #065f46;
+}
+
+/* Add these specific status colors */
+.status-badge.success {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.danger {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+h1 {
+  color: var(--text-dark);
+  font-size: 2rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.meta-info {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.dot {
+  margin: 0 0.5rem;
+}
+
+/* --- Body --- */
+.card-body {
+  padding: 2.5rem;
+  line-height: 1.7;
+  color: #374151;
+}
+
+.card-body h3 {
+  color: var(--text-dark);
+  margin-top: 0;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+}
+
+/* --- Footer --- */
+.card-footer {
+  background: #f9fafb;
+  padding: 1.5rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vote-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.vote-count {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.vote-btn {
+  background: none;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text-light);
+}
+
+.vote-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: #eef2ff;
+}
+
+.btn-edit {
+  background: transparent;
+  color: var(--text-light);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.btn-edit:hover {
+  color: var(--text-dark);
+}
+
+/* --- Animation --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

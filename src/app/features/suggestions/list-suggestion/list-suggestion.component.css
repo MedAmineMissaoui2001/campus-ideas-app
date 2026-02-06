@@ -87,6 +87,28 @@
   border-color: #bbb;
 }
 
+/* --- Details Button (Indigo Outline) --- */
+.details-btn {
+  background-color: white;
+  color: #4f46e5; /* Indigo Color */
+  border: 1px solid #4f46e5;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Add Eye icon before text */
+.details-btn::before {
+  content: "👁"; /* Eye symbol */
+  font-size: 1.1rem;
+  margin-right: 6px; /* Space between icon and text */
+  vertical-align: middle;
+}
+
+.details-btn:hover {
+  background-color: #4f46e5; /* Fill with color on hover */
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3); /* Subtle shadow */
+}
+
 /* --- Search Bar --- */
 #search {
   width: 100%;

@@ -1,0 +1,54 @@
+<div class="detail-container" *ngIf="suggestion">
+  <div class="navigation">
+    <a routerLink="/suggestions" class="back-link"> ← Back to Suggestions </a>
+  </div>
+
+  <article class="suggestion-card">
+    <header class="card-header">
+      <div class="header-top">
+        <span class="id-badge">#{{ suggestion.id }}</span>
+
+        <span
+          class="status-badge"
+          [ngClass]="{
+            success: suggestion.status === 'acceptee',
+            danger: suggestion.status === 'refusee',
+            warning: suggestion.status === 'en_attente',
+          }"
+        >
+          {{ suggestion.status }}
+        </span>
+      </div>
+
+      <h1>{{ suggestion.title }}</h1>
+
+      <div class="meta-info">
+        <span
+          >Category: <strong>{{ suggestion.category }}</strong></span
+        >
+        <span class="dot">•</span>
+        <span>{{ suggestion.date | date: "mediumDate" }}</span>
+      </div>
+    </header>
+
+    <section class="card-body">
+      <h3>Description</h3>
+      <p>{{ suggestion.description }}</p>
+    </section>
+
+    <footer class="card-footer">
+      <div class="vote-box">
+        <button class="vote-btn upvote">▲</button>
+        <span class="vote-count">{{ suggestion.nbLikes }}</span>
+        <span class="vote-label">Likes</span>
+      </div>
+
+      <button class="btn-edit">Edit Suggestion</button>
+    </footer>
+  </article>
+</div>
+
+<div *ngIf="!suggestion" class="not-found">
+  <h2>Suggestion not found</h2>
+  <a routerLink="/suggestions">Go back</a>
+</div>

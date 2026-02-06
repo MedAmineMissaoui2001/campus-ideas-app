@@ -18,18 +18,29 @@
         {{ suggestion.status }}
       </p>
       <div class="action-buttons">
-        <ng-container *ngIf="suggestion.status !== 'refusee'">
-          <button class="like-btn btn" (click)="likeSuggestion(suggestion.id)">
-            Like: {{ suggestion.nbLikes }}
-          </button>
-          <button
-            class="favoris-btn btn"
-            (click)="AjouterFavoris(suggestion.id)"
-            type="button"
-          >
-            Ajouter aux favoris
-          </button>
-        </ng-container>
+        <button
+          *ngIf="suggestion.status !== 'refusee'"
+          class="like-btn btn"
+          (click)="likeSuggestion(suggestion.id)"
+        >
+          Like: {{ suggestion.nbLikes }}
+        </button>
+
+        <button
+          class="details-btn btn"
+          [routerLink]="['/suggestions', suggestion.id]"
+        >
+          Détails
+        </button>
+
+        <button
+          *ngIf="suggestion.status !== 'refusee'"
+          class="favoris-btn btn"
+          (click)="AjouterFavoris(suggestion.id)"
+          type="button"
+        >
+          Ajouter aux favoris
+        </button>
       </div>
     </li>
   </ul>
