@@ -1,0 +1,91 @@
+<div class="form-container">
+  <h2>Rendu final</h2>
+
+  <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()" class="suggestion-form">
+
+    <!-- Title Field -->
+    <div class="form-group">
+      <label for="title">Titre :</label>
+      <input
+        type="text"
+        id="title"
+        formControlName="title"
+        placeholder="Entrez le titre..."
+        class="form-control"
+        [class.is-invalid]="title?.invalid && title?.touched"
+      />
+      <div *ngIf="title?.invalid && title?.touched" class="error-messages">
+        <p *ngIf="title?.errors?.['required']">Le titre est obligatoire.</p>
+        <p *ngIf="title?.errors?.['minlength']">Le titre doit contenir au moins 5 caractères.</p>
+        <p *ngIf="title?.errors?.['pattern']">Le titre doit commencer par une majuscule et ne contenir que des lettres.</p>
+      </div>
+    </div>
+
+    <!-- Description Field -->
+    <div class="form-group">
+      <label for="description">Description :</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        placeholder="Entrez la description..."
+        class="form-control"
+        [class.is-invalid]="description?.invalid && description?.touched"
+        rows="4"
+      ></textarea>
+      <div *ngIf="description?.invalid && description?.touched" class="error-messages">
+        <p *ngIf="description?.errors?.['required']">La description est obligatoire.</p>
+        <p *ngIf="description?.errors?.['minlength']">La description doit contenir au moins 30 caractères.</p>
+      </div>
+    </div>
+
+    <!-- Category Field -->
+    <div class="form-group">
+      <label for="category">Catégorie :</label>
+      <select
+        id="category"
+        formControlName="category"
+        class="form-control"
+        [class.is-invalid]="category?.invalid && category?.touched"
+      >
+        <option value="">-- Sélectionnez une catégorie --</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      <div *ngIf="category?.invalid && category?.touched" class="error-messages">
+        <p *ngIf="category?.errors?.['required']">La catégorie est obligatoire.</p>
+      </div>
+    </div>
+
+    <!-- Date Field (Readonly) -->
+    <div class="form-group">
+      <label for="date">Date :</label>
+      <input
+        type="date"
+        id="date"
+        formControlName="date"
+        class="form-control"
+        readonly
+      />
+    </div>
+
+    <!-- Status Field (Readonly) -->
+    <div class="form-group">
+      <label for="status">Status :</label>
+      <input
+        type="text"
+        id="status"
+        formControlName="status"
+        class="form-control"
+        readonly
+      />
+    </div>
+
+    <!-- Submit Button -->
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="suggestionForm.invalid"
+    >
+      Soumettre
+    </button>
+  </form>
+</div>
