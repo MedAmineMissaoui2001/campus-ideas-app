@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
-import { SUGGESTIONS } from '../../../data/mock-suggestions';
+import { Router, ActivatedRoute } from '@angular/router'; // Added ActivatedRoute
+import { SuggestionService } from '../../../core/Services/suggestion.service'; // Added SuggestionService
+import { Suggestion } from '../../../models/suggestion';
 
 @Component({
   selector: 'app-suggestion-form',
@@ -13,6 +14,7 @@ import { SUGGESTIONS } from '../../../data/mock-suggestions';
 })
 export class SuggestionFormComponent implements OnInit {
   suggestionForm!: FormGroup;
+  id!: number;
 
   categories: string[] = [
     'Infrastructure et bâtiments',
@@ -27,10 +29,24 @@ export class SuggestionFormComponent implements OnInit {
     'Autre'
   ];
 
-  constructor(private fb: FormBuilder, private router: Router) {}
+  constructor(
+    private fb: FormBuilder,
+    private router: Router,
+    private actR: ActivatedRoute,
+    private suggestionService: SuggestionService
+  ) {}
 
   ngOnInit(): void {
     this.initializeForm();
+
+    this.id = this.actR.snapshot.params['id'];
+    if (this.id) {
+      this.suggestionService.getSuggestionById(this.id).subscribe((data) => {
+        // Patch the form with the data from the database
+        data.suggestion.date = new Date(data.suggestion.date).toISOString().split('T')[0];
+        this.suggestionForm.patchValue(data.suggestion);
+      });
+    }
   }
 
   initializeForm(): void {
@@ -72,40 +88,34 @@ export class SuggestionFormComponent implements OnInit {
 
   onSubmit(): void {
     if (this.suggestionForm.valid) {
-      const nextId = SUGGESTIONS.length > 0 ? Math.max(...SUGGESTIONS.map(s => s.id)) + 1 : 1;
+      // Use getRawValue() instead of .value to include disabled fields (date, status)
+      const suggestionData : Suggestion = this.suggestionForm.getRawValue();
 
-      const newSuggestion = {
-        id: nextId,
-        title: this.suggestionForm.get('title')?.value,
-        description: this.suggestionForm.get('description')?.value,
-        category: this.suggestionForm.get('category')?.value,
-        date: new Date(this.suggestionForm.get('date')?.value),
-        status: this.suggestionForm.get('status')?.value,
-        nbLikes: 0
-      };
+      if (this.id) {
+        this.suggestionService.getSuggestionById(this.id).subscribe((data) => {
+          suggestionData.nbLikes = data.suggestion ? data.suggestion.nbLikes : data.nbLikes;
 
-      SUGGESTIONS.push(newSuggestion);
-      this.router.navigate(['/suggestions']);
+          console.log(suggestionData);
+
+          this.suggestionService.updateSuggestion(this.id, suggestionData).subscribe(() => {
+            this.router.navigate(['/suggestions']);
+          });
+        });
+
+      } else {
+        suggestionData.nbLikes = 0;
+
+        this.suggestionService.addSuggestion(suggestionData).subscribe(() => {
+          this.router.navigate(['/suggestions']);
+        });
+      }
     }
   }
 
-  get title() {
-    return this.suggestionForm.get('title');
-  }
-
-  get description() {
-    return this.suggestionForm.get('description');
-  }
-
-  get category() {
-    return this.suggestionForm.get('category');
-  }
-
-  get date() {
-    return this.suggestionForm.get('date');
-  }
-
-  get status() {
-    return this.suggestionForm.get('status');
-  }
+  get title() { return this.suggestionForm.get('title'); }
+  get description() { return this.suggestionForm.get('description'); }
+  get category() { return this.suggestionForm.get('category'); }
+  get date() { return this.suggestionForm.get('date'); }
+  get status() { return this.suggestionForm.get('status'); }
 }
+

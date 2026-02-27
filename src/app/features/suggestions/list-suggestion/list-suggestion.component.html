@@ -26,7 +26,7 @@
         <button
           *ngIf="suggestion.status !== 'refusee'"
           class="like-btn btn"
-          (click)="likeSuggestion(suggestion.id)"
+          (click)="likeSugg(suggestion)"
         >
           Like: {{ suggestion.nbLikes }}
         </button>
@@ -36,6 +36,10 @@
           [routerLink]="['/suggestions', suggestion.id]"
         >
           Détails
+        </button>
+
+        <button class="delete-btn btn" (click)="deleteSugg(suggestion.id)">
+          Delete
         </button>
 
         <button

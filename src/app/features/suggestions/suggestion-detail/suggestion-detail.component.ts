@@ -3,6 +3,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Suggestion } from '../../../models/suggestion';
 import { SUGGESTIONS } from '../../../data/mock-suggestions';
 import { CommonModule } from '@angular/common';
+import { SuggestionService } from '../../../core/Services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-detail',
@@ -17,14 +18,18 @@ export class SuggestionDetailComponent implements OnInit {
 
   id!: number;
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute, private suggestionService: SuggestionService) {}
 
   ngOnInit(): void {
     const idString = this.route.snapshot.paramMap.get('id');
 
     this.id = Number(idString);
 
-    this.suggestion = SUGGESTIONS.find(s => s.id === this.id);
+    this.suggestionService.getSuggestionById(this.id).subscribe(s => {
+      this.suggestion = s.suggestion;
+    });
+
+    console.log('ID from route:', this.id);
 
   }
 

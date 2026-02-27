@@ -3,6 +3,7 @@ import { Suggestion } from '../../../models/suggestion';
 import { CommonModule, DatePipe } from '@angular/common';
 import { RouterLink } from "@angular/router";
 import { SUGGESTIONS } from '../../../data/mock-suggestions';
+import { SuggestionService } from '../../../core/Services/suggestion.service';
 
 @Component({
   selector: 'app-list-suggestion',
@@ -13,30 +14,51 @@ import { SUGGESTIONS } from '../../../data/mock-suggestions';
 })
 export class ListSuggestionComponent implements OnInit {
 
-  suggestions = SUGGESTIONS;
+  allSuggestions: Suggestion[] = [];
 
   filteredSuggestions: Suggestion[] = [];
 
-  ngOnInit() {
-    this.filteredSuggestions = [...this.suggestions];
+  constructor(private suggestionService: SuggestionService) {}
+
+  ngOnInit(): void {
+    this.loadSuggestions();
+  }
+
+  loadSuggestions() {
+    this.suggestionService.getSuggestionsList().subscribe(data => {
+      this.allSuggestions = data;
+      this.filteredSuggestions = data;
+    });
   }
 
   searchSuggestions(value?: string) {
     const search = value?.toLowerCase() ?? '';
 
-    this.filteredSuggestions = this.suggestions.filter(s =>
+    this.filteredSuggestions = this.allSuggestions.filter(s =>
       s.title.toLowerCase().includes(search) ||
       s.category.toLowerCase().includes(search)
     );
   }
 
+  deleteSugg(id: number) {
+    this.suggestionService.deleteSuggestion(id).subscribe(() => {
+      this.loadSuggestions();
+    });
+  }
 
-  likeSuggestion(id: number) {
+  likeSugg(sugg: Suggestion) {
+    this.suggestionService.updateLikes(sugg.id!, sugg.nbLikes!).subscribe(() => {
+      this.loadSuggestions();
+    });
+  }
+
+
+  /* likeSuggestion(id: number) {
     const suggestion = this.suggestions.find(s => s.id === id);
     if (suggestion) {
       suggestion.nbLikes++;
     }
-  }
+  } */
 
   AjouterFavoris(id : number) {
     alert("Ajouter aux favoris la suggestion avec l'id : " + id);
@@ -55,6 +77,6 @@ export class ListSuggestionComponent implements OnInit {
     return '';
   }
 
-  
+
 
 }

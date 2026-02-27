@@ -43,7 +43,12 @@
         <span class="vote-label">Likes</span>
       </div>
 
-      <button class="btn-edit">Edit Suggestion</button>
+      <button
+        [routerLink]="['/suggestions/add', suggestion.id]"
+        class="btn-edit"
+      >
+        Edit Suggestion
+      </button>
     </footer>
   </article>
 </div>
